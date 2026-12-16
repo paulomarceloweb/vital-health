@@ -5,7 +5,7 @@
   "description": "Block theme and custom plugins for the Vital Health clinic network.",
   "license": "GPL-2.0-or-later",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "devDependencies": {
     "@wordpress/scripts": "^37.3.0"
