@@ -1,0 +1,18 @@
+{
+  "name": "vital-health",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Block theme and custom plugins for the Vital Health clinic network.",
+  "license": "GPL-2.0-or-later",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.3.0"
+  },
+  "scripts": {
+    "lint:js": "wp-scripts lint-js themes plugins --no-error-on-unmatched-pattern",
+    "lint:css": "wp-scripts lint-style \"themes/**/*.css\" \"plugins/**/*.css\" --allow-empty-input",
+    "format": "wp-scripts format themes plugins"
+  }
+}

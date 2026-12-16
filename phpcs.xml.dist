@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<ruleset name="Vital Health">
+	<description>Coding standards for the Vital Health theme and plugins.</description>
+
+	<!-- What to check -->
+	<file>./themes</file>
+	<file>./plugins</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/build/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="cache" value=".phpcs-cache"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<!-- WordPress Coding Standards (core + docs + extra) -->
+	<rule ref="WordPress"/>
+
+	<!-- Minimum supported versions -->
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="7.0"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<!-- Every user-facing string must use one of our text domains -->
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="vital-theme"/>
+				<element value="vital-core"/>
+				<element value="vital-hero-slider"/>
+				<element value="vital-booking"/>
+				<element value="vital-portal"/>
+				<element value="vital-seo"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Every global function, class, constant and hook must be prefixed -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="vital"/>
+				<element value="Vital"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>
